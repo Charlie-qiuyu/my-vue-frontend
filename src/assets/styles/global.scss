@@ -1,0 +1,162 @@
+// 全局样式
+:root {
+    --primary-color: #409EFF;
+    --success-color: #67C23A;
+    --warning-color: #E6A23C;
+    --danger-color: #F56C6C;
+    --info-color: #909399;
+    --text-primary: #303133;
+    --text-regular: #606266;
+    --text-secondary: #909399;
+    --border-color: #DCDFE6;
+    --bg-color: #f5f7fa;
+    --sidebar-bg: #304156;
+    --sidebar-text: #bfcbd9;
+    --sidebar-active-bg: #263445;
+    --header-bg: #ffffff;
+    --header-height: 60px;
+    --sidebar-width: 240px;
+    --sidebar-collapsed-width: 64px;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-color);
+  }
+  
+  #app {
+    height: 100%;
+    width: 100%;
+  }
+  
+  // 滚动条美化
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+  
+  // 通用卡片样式
+  .app-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+    
+    &:hover {
+      box-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.1);
+    }
+    
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      
+      h3 {
+        font-size: 18px;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+    }
+  }
+  
+  // 表格操作按钮组
+  .table-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  // 页面容器
+  .page-container {
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+    
+    .page-header {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      h2 {
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+    }
+  }
+  
+  // 状态标签
+  .status-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: inline-block;
+    
+    &.enabled, &.approved, &.paid {
+      color: var(--success-color);
+      background: rgba(103, 194, 58, 0.1);
+    }
+    
+    &.disabled, &.rejected, &.cancelled {
+      color: var(--danger-color);
+      background: rgba(245, 108, 108, 0.1);
+    }
+    
+    &.pending, &.unpaid {
+      color: var(--warning-color);
+      background: rgba(230, 162, 60, 0.1);
+    }
+  }
+  
+  // 过滤器栏
+  .filter-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    
+    .el-input, .el-select, .el-date-picker {
+      width: 200px;
+    }
+  }
+  
+  // 动画
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity 0.3s ease;
+  }
+  
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
